@@ -19,9 +19,9 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
     return templates.TemplateResponse(
-        "index.html",
-        {
-            "request": request,
+        request=request,
+        name="index.html",
+        context={
             "prediction": None,
             "confidence": None,
             "ticket_text": ""
@@ -37,9 +37,9 @@ def predict(request: Request, ticket_text: str = Form(...)):
     confidence = max(probabilities) * 100
 
     return templates.TemplateResponse(
-        "index.html",
-        {
-            "request": request,
+        request=request,
+        name="index.html",
+        context={
             "prediction": prediction,
             "confidence": round(confidence, 2),
             "ticket_text": ticket_text
